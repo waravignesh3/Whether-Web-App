@@ -1,0 +1,165 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+body {
+  color: black;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 50px;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  transition: background 0.5s ease-in-out;
+}
+.container {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+  color: black;
+}
+.title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: black;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 20px;
+}
+.weather-box {
+  width: 90%;
+  max-width: 400px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease-in-out;
+  text-align: center;
+}
+.weather-box:hover {
+  transform: scale(1.04);
+}
+input {
+  width: 300px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  outline: none;
+  background: rgba(255, 255, 255, 0.8);
+  color: black;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+input:focus {
+  border-color: #3498db;
+  background: rgba(255, 255, 255, 1);
+}
+.suggestions-list {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0 0;
+  max-height: 150px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+.suggestions-list li {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: black;
+  border-bottom: none; 
+}
+.suggestions-list li:hover {
+  background: rgba(52, 152, 219, 0.2);
+}
+button {
+  width: 100%;
+  padding: 12px 0;
+  margin: 5px 0;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #3498db;
+  color: black;
+  font-size: 16px;
+  font-weight: bolder;
+  transition: all 0.3s ease;
+  text-align: center;
+  box-shadow: 2px 3px rgba(0, 0, 0, 0.2);
+}
+button:hover {
+  background: #2980b9;
+}
+.spinner {
+  margin: 20px auto;
+  width: 40px;
+  height: 40px;
+  border: 5px solid #ddd;
+  border-top: 5px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.forecast-grid {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.forecast-card {
+  flex: 1 1 60px;
+  max-width: 90px;
+  padding: 10px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+  transition: all 0.2s ease-in-out;
+}
+.forecast-card:hover {
+  transform: scale(1.05);
+}
+@media (max-width: 480px) {
+  .container {
+    padding: 15px;
+  }
+  input,
+  .suggestions-list {
+    width: 100%;
+  }
+  .weather-box {
+    width: 95%;
+    padding: 20px;
+  }
+  .forecast-card {
+    flex: 1 1 50px;
+    max-width: 70px;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  button {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+}
